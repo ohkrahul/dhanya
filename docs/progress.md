@@ -1,0 +1,78 @@
+# Against All Odds: Chairman book-launch pitch. Progress ledger
+
+Source: `D:\ecco\Chairman Book Launch - Roll out.pptx` (TSBI × AAF, 32 slides). Plan approved 2026-12-02.
+
+## Round 1 (2026-12-02)
+- **Pitch site:** 29 slides, built on the Davat engine (`src/deck.js`, `zoom.js`).
+- **Three looks** (T switches on the same slide):
+  - **Documentary** (`/documentary`): charcoal, ivory and gold, as the deck directs.
+  - **Archive** (`/archive`): newsprint, ink and red pencil.
+  - **Launch Night** (`/launch-night`): stage, spotlight and gold.
+- **Showpieces:**
+  - live countdown to 9 Jan 2027
+  - 33-day timeline strip, one phase per click
+  - phone mocks: the @againstallodds bio, a celebrity bio gaining the line, closing lines as subtitles
+  - the 100 wall (click to fill; the counter climbs to 100 and a chime plays)
+  - #ThenAndNow slider (drag or arrow keys)
+  - Oprah call → P2C
+- **The contest microsite, live** (`dreamers.html`, a demo; nothing is sent):
+  - Embedded on the demo slide in a laptop and a phone, plus "Open full screen".
+  - Five chapters with progress and save-and-return (localStorage).
+  - Review with consent → entry received with an ID → the Dreamers' Wall → selection email + SMS → 72-hour confirmation (dietary/accessibility) → QR pass.
+  - Design follows the deck's own mockup (slide 12 image).
+- **Checks:**
+  - **Smoke PASS:** 29 slides × 3 looks × 1440/1920, plus phone 390 in scroll mode; frame p95 16.8 ms.
+  - **`scripts/_cbchecks.mjs`, all passing:**
+    - demo flow
+    - save and return
+    - consent gate
+    - typing in the demo keeps the slide
+    - slider keys keep the slide
+    - 100 wall
+    - T keeps the slide
+
+## Rulings
+- **Ruling:** Day 1 = 8 Dec 2026 (SRK's date, slide 6); launch day = 9 Jan 2027 = Day 33. Why: the deck gives day numbers but only these two dates. If wrong, change `DAY1` in `src/data.js`.
+- **Ruling:** "The big reveal (launch day)" sits on Day 33 on the strip. Why: the deck says "launch day". It also says it "reveals the book launch date", while the Day 1 videos already say 9 January. **Flag for the team.**
+- **Ruling:** first-wave dates use slide 7 (8–12 Dec), not slide 30 (11–14 Dec). Why: slide 7 matches SRK on 8 Dec and Day 1–5. **Flag for the team.**
+- **Ruling:** slide 30's six celebrity photos are shown unnamed, as in the deck.
+- **Ruling:** the "The 100" deck slide became two slides, the wall and the six launch moments. Why: they didn't fit one screen.
+- **Ruling:** #ThenAndNow slider pictures are two bands cut from the deck's post. The full post is shown uncut beside the slider.
+- **Ruling:** the Documentary pitch uses Newsreader, while the demo uses Cinzel to match the deck's microsite mockup.
+- **Ruling:** the deck's SharePoint plan links are kept. They need a TSBI login.
+- **Ruling:** skipped deck slide 9 (empty) and slide 23 ("Add top names with images here"). Slide 25's "<add influencer photos>" placeholder is dropped. The Chairman's Resume creators from slide 31 fill that space.
+
+## Copy fixes (deck text otherwise verbatim)
+- "Mangalam Kumar Birla" → "Kumar Mangalam Birla".
+- "will be executed his past interview clippings" → "executed **with** his past interview clippings".
+- "photograpgh" → "photograph".
+
+## Still to check in the deck
+- Slide 25 says "Talking points: 5 categories" but lists 3.
+- Slide 25 says "AAO Page"; elsewhere the handle is @againstallodds.
+
+## Lines I wrote (not in the deck)
+**Pitch headings:**
+- "Day 1 to launch day."
+- "Moments that honour their journeys"
+- "Five voices. One man."
+- "Who does what"
+- "Voices that react, reflect and retell"
+- "— To Sir, with love"
+- "Try it · the microsite, live"
+- "Open full screen ↗"
+- "9th January 2027 · Mumbai"
+- "Thank you"
+
+**Demo (from the deck's mockup):** hero copy, nav, the Dreamers' Wall and The 100 lines.
+
+**Demo (mine):**
+- "Save and finish later" and its toast
+- the welcome-back line
+- the consent sentence
+- the entry-received text
+- the selection email/SMS wording
+- "Confirm your place"
+- the pass wording
+- "Your story could be here"
+- "Demo — nothing is sent"

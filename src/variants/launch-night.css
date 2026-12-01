@@ -1,0 +1,28 @@
+/* Launch Night: the 9 January stage. Black, a warm spotlight from above, gold that catches the light;
+   Bodoni Moda for the marquee, Manrope for the programme notes. */
+@import '@fontsource/bodoni-moda/500.css';
+@import '@fontsource/bodoni-moda/500-italic.css';
+@import '@fontsource/bodoni-moda/700.css';
+@import '@fontsource/manrope/400.css';
+@import '@fontsource/manrope/600.css';
+@import '@fontsource/manrope/700.css';
+
+html[data-variant='launch-night'] {
+  --bg: #0A0A0B; --panel: rgba(255, 244, 224, 0.045); --line: rgba(212, 175, 106, 0.28); --text: #FFF4E0; --text-2: #B9AE9B;
+  --accent: #D4AF6A; --accent-2: #E8D7B0; --on-accent: #0A0A0B; --veil: rgba(6, 6, 7, 0.93);
+  --font-display: 'Bodoni Moda', Didot, serif; --font-body: 'Manrope', system-ui, sans-serif; --font-label: 'Manrope', system-ui, sans-serif;
+  --display-weight: 500; --case: none; --track: -0.01em; --lh: 1.02; --radius: 10px;
+  --card-shadow: 0 30px 70px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(212, 175, 106, 0.18);
+  --cat-0: #D4AF6A; --cat-1: #E8D7B0; --cat-2: #A9773F; --cat-3: #C98F7E; --cat-4: #9FA6B5;
+  --slide-bg: radial-gradient(42% 70% at 50% -12%, rgba(255, 236, 200, 0.14), transparent 70%), var(--bg);
+  --open-bg: radial-gradient(36% 80% at 50% -10%, rgba(255, 236, 200, 0.22), transparent 72%), radial-gradient(60% 30% at 50% 108%, rgba(212, 175, 106, 0.12), transparent 70%), var(--bg);
+  --header-bg: linear-gradient(rgba(10, 10, 11, 0.96), transparent);
+  --em-style: italic; --em-fill: linear-gradient(100deg, #8C6A2F, #F3DDA4 45%, #B8904A 60%, #F3DDA4 80%); --em-clip: text;
+}
+[data-variant='launch-night'] h2 em, [data-variant='launch-night'] .close-line em { color: transparent; background-size: 200% 100%; animation: shimmer 6s linear infinite; }
+@keyframes shimmer { to { background-position: -200% 0; } }
+[data-variant='launch-night'] .open-title { text-transform: uppercase; letter-spacing: 0.04em; font-size: clamp(56px, 8vw, 170px); }
+[data-variant='launch-night'] .label { letter-spacing: 0.26em; }
+/* the chapter-opener spotlight: launch-night.js swings --sx across */
+[data-variant='launch-night'] .flash { background: radial-gradient(40% 70% at var(--sx, 50%) 0%, rgba(255, 236, 200, 0.9), transparent 70%); }
+@media (prefers-reduced-motion: reduce) { [data-variant='launch-night'] :is(h2, .close-line) em { animation: none; } }

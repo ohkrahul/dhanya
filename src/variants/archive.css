@@ -1,0 +1,36 @@
+/* Archive: the Chairman's story as a press archive. Ivory newsprint, black ink, a red pencil for what matters;
+   Libre Caslon for the type of old newspapers, Courier Prime for the typewritten labels; clippings pinned with tape. */
+@import '@fontsource/libre-caslon-text/400.css';
+@import '@fontsource/libre-caslon-text/400-italic.css';
+@import '@fontsource/libre-caslon-text/700.css';
+@import '@fontsource/courier-prime/400.css';
+@import '@fontsource/courier-prime/700.css';
+
+html[data-variant='archive'] {
+  --bg: #EFE6D2; --panel: rgba(255, 252, 244, 0.72); --line: rgba(30, 28, 24, 0.22); --text: #1E1C18; --text-2: #575045;
+  --accent: #A8322A; --accent-2: #2E4A6B; --on-accent: #FBF6EA; --label: #1E1C18; --flash: #FFFFFF; --veil: rgba(239, 230, 210, 0.94);
+  --font-display: 'Libre Caslon Text', Georgia, serif; --font-body: 'Libre Caslon Text', Georgia, serif; --font-label: 'Courier Prime', 'Courier New', monospace;
+  --display-weight: 700; --case: none; --track: -0.01em; --lh: 1.08; --radius: 2px;
+  --card-shadow: 0 2px 0 rgba(30, 28, 24, 0.08), 0 14px 30px rgba(60, 45, 20, 0.18);
+  --img-frame: 8px solid #FFFFFF; --shot-bg: #FFFFFF;
+  --cat-0: #A8322A; --cat-1: #2E4A6B; --cat-2: #B8862F; --cat-3: #4E6B45; --cat-4: #6B4A35;
+  --phone-frame: #26241F; --screen-bg: #FBF6EA;
+  --slide-bg: radial-gradient(rgba(90, 70, 40, 0.07) 1px, transparent 1.4px) 0 0 / 7px 7px, linear-gradient(180deg, #F2EAD8, #EAE0C9);
+  --header-bg: linear-gradient(rgba(239, 230, 210, 0.97), rgba(239, 230, 210, 0));
+  --em-style: normal;
+}
+/* the red pencil underlines what matters */
+[data-variant='archive'] h2 em { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
+[data-variant='archive'] .label { letter-spacing: 0.08em; font-weight: 700; }
+/* clippings: cards get tape and a slight tilt */
+[data-variant='archive'] :is(.cards5 li, .cards6 li, .pillars5 > div, .days5 li, .routes2 li, .routes3 li, .tl-cards li, .points, .reveal-steps li, .rules .yes) { position: relative; border-radius: 2px; box-shadow: 0 1px 0 rgba(30, 28, 24, 0.1), 0 10px 24px rgba(60, 45, 20, 0.12); }
+[data-variant='archive'] :is(.cards5 li, .cards6 li, .pillars5 > div, .days5 li, .routes2 li, .routes3 li)::before {
+  content: ''; position: absolute; top: -9px; left: 50%; width: 64px; height: 18px; translate: -50% 0; rotate: -3deg; background: rgba(214, 196, 150, 0.75); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+[data-variant='archive'] :is(.cards5 li, .cards6 li, .pillars5 > div, .days5 li):nth-child(odd) { rotate: -0.6deg; }
+[data-variant='archive'] :is(.cards5 li, .cards6 li, .pillars5 > div, .days5 li):nth-child(even) { rotate: 0.6deg; }
+[data-variant='archive'] .frame { border-radius: 1px; }
+[data-variant='archive'] .table th { background: #1E1C18; color: #FBF6EA; }
+[data-variant='archive'] .countdown span { background: #FFFFFF; }
+[data-variant='archive'] .open-title { font-style: italic; }
+[data-variant='archive'] .wall span { color: rgba(255, 255, 255, 0.8); }

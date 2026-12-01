@@ -1,0 +1,11 @@
+node_modules/
+dist/
+shots/
+scripts/_*.mjs
+*.log
+
+.vercel
+.env*
+
+# source images dropped in the project root (the site uses the webp copies in public/img)
+/*.png

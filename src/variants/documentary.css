@@ -1,0 +1,23 @@
+/* Documentary: the deck's own direction. Charcoal, warm ivory and restrained metallic gold; an editorial serif
+   (Newsreader) that writes itself in; film grain and a soft vignette, like a documentary frame. */
+@import '@fontsource/newsreader/400.css';
+@import '@fontsource/newsreader/500.css';
+@import '@fontsource/newsreader/500-italic.css';
+
+html[data-variant='documentary'] {
+  --bg: #1C1B19; --panel: rgba(244, 238, 227, 0.045); --line: rgba(198, 161, 95, 0.26); --text: #F4EEE3; --text-2: #BDB5A6;
+  --accent: #C6A15F; --accent-2: #B5654A; --on-accent: #1C1B19; --flash: #F4EEE3; --veil: rgba(18, 17, 15, 0.92);
+  --font-display: 'Newsreader', Georgia, serif; --display-weight: 500; --case: none; --track: -0.015em; --lh: 1.04; --radius: 6px;
+  --card-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  --cat-0: #C6A15F; --cat-1: #B5654A; --cat-2: #8DA07E; --cat-3: #7D93AE; --cat-4: #A88AA4;
+  --slide-bg: radial-gradient(120% 90% at 50% 40%, transparent 55%, rgba(0, 0, 0, 0.45)), var(--bg);
+  --open-bg: radial-gradient(60% 50% at 50% 45%, rgba(198, 161, 95, 0.12), transparent 70%), radial-gradient(120% 90% at 50% 40%, transparent 55%, rgba(0, 0, 0, 0.55)), var(--bg);
+  --header-bg: linear-gradient(rgba(28, 27, 25, 0.96), transparent);
+}
+/* film grain over every frame */
+[data-variant='documentary'] .slide::after {
+  content: ''; position: absolute; inset: -50%; z-index: 0; pointer-events: none; opacity: 0.06;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+[data-variant='documentary'] .label { letter-spacing: 0.22em; }
+[data-variant='documentary'] .open-title { font-weight: 400; letter-spacing: -0.03em; }
