@@ -79,4 +79,4 @@ Source: `D:\ecco\Chairman Book Launch - Roll out.pptx` (TSBI × AAF, 32 slides).
 
 ## Publish (2026-12-02, user asked)
 - Repo github.com/ohkrahul/dhanya (public); Vercel project `dhanya`, Git-connected: a push to `main` deploys production.
-- Live: https://dhanya.vercel.app/documentary · /archive · /launch-night · demo /dreamers.html
+- Live: https://dhanya-nine.vercel.app/documentary · /archive · /launch-night · demo /dreamers.html (dhanya.vercel.app belongs to another Vercel account, so Vercel assigned dhanya-nine)
