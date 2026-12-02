@@ -333,8 +333,6 @@ main { position: fixed; top: 0; left: 0; right: 0; will-change: transform; }
 .facets li::before { content: counter(fc); color: var(--accent); font-family: var(--font-display); }
 .pages { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8vw; align-items: center; }
 .pages .frame { width: 100%; background: #FFFFFF; }
-.reactions { justify-items: center; text-align: center; }
-.reactions .photo-row { --row-h: 40vh; --sum: 3.78; --gaps: 3vw; }
 
 /* ---------- 27 #ThenAndNow ------------------------------------------------------------------------------- */
 .then-now { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr) auto; align-items: center; column-gap: 3vw; }
@@ -373,7 +371,17 @@ main { position: fixed; top: 0; left: 0; right: 0; will-change: transform; }
 .p2c-tag { font-family: var(--font-label); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); }
 .p2c-line { font-family: var(--font-display); font-size: clamp(16px, 1.3vw, 24px); line-height: 1.2; }
 
-/* ---------- 29 Close ------------------------------------------------------------------------------------------ */
+/* ---------- 29 ORM --------------------------------------------------------------------------------------------- */
+.orm { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); }
+.orm h2 { font-size: clamp(30px, 3.2vw, 60px); }
+.orm-points { display: grid; gap: 1.4vh; padding-left: 1.2em; list-style: disc; font-size: clamp(14px, 1.05vw, 19px); line-height: 1.5; color: var(--text-2); }
+.orm-points li::marker { color: var(--accent); }
+.orm-protocol { display: grid; gap: 1.2vh; }
+.orm .table { font-size: clamp(12px, 1vw, 17px); }
+.orm .table td { padding: 1.2vh 0.8vw; }
+.orm .esc td:last-child { color: var(--accent); font-weight: 700; } /* the two escalation routes */
+
+/* ---------- 30 Close ------------------------------------------------------------------------------------------ */
 .close { justify-items: center; text-align: center; gap: 3vh; background: var(--open-bg, var(--slide-bg)); }
 .close-line { font-size: clamp(44px, 6.4vw, 128px); }
 .close-sign { display: flex; align-items: center; gap: 14px; font-family: var(--font-label); font-size: 13px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--text-2); }
@@ -391,6 +399,7 @@ main { position: fixed; top: 0; left: 0; right: 0; will-change: transform; }
 .is-scroll main { position: relative; will-change: auto; }
 .is-scroll .slide { height: auto; min-height: 0; overflow: clip; display: flex; flex-direction: column; gap: 22px; padding: calc(var(--hdr) + 32px) var(--gut) 56px; }
 .is-scroll h2 { font-size: clamp(28px, 8vw, 52px); }
+.is-scroll .continue h2 { font-size: 24px; }
 .is-scroll .site-header { background: var(--veil); backdrop-filter: blur(12px); gap: 12px; }
 .is-scroll .open { min-height: 100svh; justify-content: center; align-items: center; }
 .is-scroll .open-title { font-size: clamp(48px, 15vw, 96px); }
