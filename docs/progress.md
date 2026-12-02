@@ -31,7 +31,16 @@ Source: `D:\ecco\Chairman Book Launch - Roll out.pptx` (TSBI × AAF, 32 slides).
     - 100 wall
     - T keeps the slide
 
-## Rulings
+## Round 2 (2026-12-02, team notes)
+- **Slide 22 (The 100 stories continue):**
+  - The eyebrow stays.
+  - The heading and note are replaced by the team's line: "They share personal stories of failure, highlighting how the Chairman's journey resonates with their own struggles and why they can't wait to read his book."
+  - New block "Influencers (Cat A, micro and nano)": 1 Bihari Influencers · 2 Educator Influencers · 3 Entrepreneurs · 4 Spiritual Influencers. Fixed the typo "INFLUENERS".
+  - Added a link to the team's sheet. It is the same workbook as the slide 26 reaction-creator link, with a different share code.
+- **Slide 13 headline** → "Identifying the 100 Dreamers".
+- **Slide 12 headline** → "A Microsite That Gives Every Dream a Voice".
+- **Ruling:** kept the team's Title Case on these two headlines; other headings are sentence case.
+
 - **Ruling:** Day 1 = 8 Dec 2026 (SRK's date, slide 6); launch day = 9 Jan 2027 = Day 33. Why: the deck gives day numbers but only these two dates. If wrong, change `DAY1` in `src/data.js`.
 - **Ruling:** "The big reveal (launch day)" sits on Day 33 on the strip. Why: the deck says "launch day". It also says it "reveals the book launch date", while the Day 1 videos already say 9 January. **Flag for the team.**
 - **Ruling:** first-wave dates use slide 7 (8–12 Dec), not slide 30 (11–14 Dec). Why: slide 7 matches SRK on 8 Dec and Day 1–5. **Flag for the team.**
@@ -60,6 +69,7 @@ Source: `D:\ecco\Chairman Book Launch - Roll out.pptx` (TSBI × AAF, 32 slides).
 - "Voices that react, reflect and retell"
 - "— To Sir, with love"
 - "Try it · the microsite, live"
+- "See the full influencer list ↗"
 - "Open full screen ↗"
 - "9th January 2027 · Mumbai"
 - "Thank you"
