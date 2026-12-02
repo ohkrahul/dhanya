@@ -2,7 +2,7 @@ import gsap from 'gsap';
 import { SplitText } from 'gsap/SplitText';
 import { slide, config, scrollMode, reduced } from '../deck.js';
 import { hoverZoom } from '../zoom.js';
-import { play, typing, cue } from '../sound.js';
+import { play, typing, cue, isMuted } from '../sound.js';
 import { DAY1, LAUNCH, DAY } from '../data.js';
 
 // Every slide's build: the shared behaviour (creatives enlarge on hover) plus its own.
@@ -136,7 +136,76 @@ function bigReveal(tl, el) {
   return () => clearInterval(timer);
 }
 
+const fmt = (n) => (n >= 1e6 ? (n / 1e6).toFixed(1) + 'M' : n >= 1e3 ? (n / 1e3).toFixed(1).replace('.0', '') + 'K' : String(Math.round(n)));
+
+/** Content seeding: click → route 1's reel plays with sound and its counts climb; click → it stops, the singing clip plays,
+ *  then copies itself into six page feeds (canvases fed from the one video) while the views climb. */
+function seeding(tl, el) {
+  const [r1, r2] = el.querySelectorAll('.seed-r');
+  const [v1, v2] = el.querySelectorAll('.reel-vid');
+  const minis = [...el.querySelectorAll('.pages6 li')];
+  const ctxs = minis.map((li) => li.querySelector('canvas').getContext('2d'));
+  const total = el.querySelector('.seed-total b');
+  let raf = 0;
+  const draw = () => {
+    sync();
+    if (v2.readyState >= 2) ctxs.forEach((c) => c.drawImage(v2, 0, 0, c.canvas.width, c.canvas.height));
+    raf = requestAnimationFrame(draw);
+  };
+  const run = (v, sound) => {
+    v.muted = !sound || isMuted();
+    v.play().catch(() => ((v.muted = true), v.play().catch(() => {}))); // no click yet: play silently
+  };
+  // the stage is read off the playhead every frame, so it follows the clicker both ways (cue() only fires forward)
+  let stage = -1;
+  const sync = () => {
+    const t = Math.min(tl.time(), window.deck?.state?.target ?? Infinity); // stepping back: switch at once
+    const s = t > tl.labels.r2 + 0.01 ? 2 : t > tl.labels.r1 + 0.01 ? 1 : 0;
+    if (s === stage || scrollMode) return;
+    stage = s;
+    r1.classList.toggle('is-live', s === 1);
+    if (s === 0) v1.pause(), v2.pause();
+    if (s === 1) run(v1, true), v2.pause();
+    if (s === 2) v1.pause(), (v2.currentTime = 0), run(v2, true); // one voice at a time
+  };
+  const onMute = () => stage > 0 && ((stage === 1 ? v1 : v2).muted = isMuted());
+  addEventListener('aao-mute', onMute);
+  const count = (b, pos, dur = 1.6) => {
+    const o = { v: 0 };
+    tl.to(o, { v: +b.dataset.n, duration: dur, ease: 'power2.out', onUpdate: () => (b.textContent = fmt(o.v)) }, pos);
+  };
+
+  tl.addLabel('r1', '>+0.1');
+  el.querySelectorAll('.seed-r1 .reel-side b').forEach((b) => count(b, 'r1+=0.3', 2.4));
+
+  tl.addLabel('r2', '>+0.1').to(r1, { opacity: 0.45, duration: 0.6 }, 'r2');
+  config.enter(tl, [r2.querySelector('.phone'), r2.querySelector('.seed-copy')], 'r2');
+  // each feed flies out of the singing phone: one clip, six pages
+  const phone = r2.querySelector('.phone');
+  const from = (li, axis) => {
+    const a = phone.getBoundingClientRect();
+    const b = li.getBoundingClientRect();
+    return axis === 'x' ? a.left + a.width / 2 - (b.left + b.width / 2) : a.top + a.height / 2 - (b.top + b.height / 2);
+  };
+  tl.from(minis, { x: (i, li) => from(li, 'x'), y: (i, li) => from(li, 'y'), scale: 0.3, opacity: 0, duration: 0.9, ease: 'power3.out', stagger: 0.14 }, 'r2+=1.4');
+  minis.forEach((li, i) => count(li.querySelector('.pv b'), `r2+=${(1.9 + i * 0.14).toFixed(2)}`));
+  const sum = minis.reduce((s, li) => s + +li.querySelector('.pv b').dataset.n, 0);
+  const o = { v: 0 };
+  tl.from(el.querySelector('.seed-total'), { opacity: 0, y: 16, duration: 0.6 }, 'r2+=2.2')
+    .to(o, { v: sum, duration: 2.2, ease: 'power2.out', onUpdate: () => (total.textContent = fmt(o.v)) }, 'r2+=2.2');
+
+  if (scrollMode) [v1, v2].forEach((v) => (v.controls = true)); // phones: tap to play, no autoplay with sound
+  draw();
+  return () => {
+    cancelAnimationFrame(raf);
+    removeEventListener('aao-mute', onMute);
+    v1.pause();
+    v2.pause();
+  };
+}
+
 const own = {
+  seeding,
   open, timeline, 'own-space': ownSpace, 'first-stories': video, continue: video, demo, rubric, hundred, production,
   'then-now': thenNow, 'big-reveal': bigReveal,
 };

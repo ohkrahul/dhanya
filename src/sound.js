@@ -19,7 +19,9 @@ btn.addEventListener('click', () => {
     localStorage.setItem('aao-muted', muted ? '1' : '0');
   } catch {}
   show();
+  dispatchEvent(new Event('aao-mute')); // the seeding videos follow the sound button
 });
+export const isMuted = () => muted;
 
 const unlock = () => {
   ac ??= new AudioContext();

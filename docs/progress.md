@@ -51,6 +51,23 @@ Source: `D:\ecco\Chairman Book Launch - Roll out.pptx` (TSBI × AAF, 32 slides).
 - **Removed:** the reaction video creators slide ("Voices that react, reflect and retell", deck 32), on the team's note. Its four photos (public/img/rc-*.webp) are kept in case the slide comes back. The influencer-list link on slide 22 remains.
 - The team asked to check the influencer spelling. It was fixed in round 2 ("INFLUENERS" → "Influencers"); no misspelling is left on the site.
 
+## Round 4 (2026-12-02): videos on Content seeding (slide 23), user's pick "Watch it travel"
+- **Route 1:** the orange-shirt creator video (team, 2:22; a "lesser-known facts" reel used as a format reference), shown as an Instagram-style reel.
+  - Click 1: it plays with sound, and likes, comments and shares climb with hearts floating.
+  - Re-encoded to 540×960 (10 MB), loaded only when played.
+- **Route 2:** Anil Agarwal singing "Ek din bik jayega mati ke mol…".
+  - Cut from the team's 29.6 s archival interview at 15.2 s (the scene change) to the end: 14.4 s.
+  - The black side bars were removed; the picture itself is not cropped.
+  - Click 2: route 1 stops and dims (only one video plays at a time; user's note), the clip plays with sound, then copies itself into six page feeds (canvases drawing the one video) named after the deck's six facets, with views climbing to a 2.4M total marked "illustrative".
+- **Sound:** follows the clicker both ways and the header sound button. Leaving the slide pauses both videos.
+- **Phones:** native controls, tap to play.
+- **Ruling:** the view and like counts are illustrative mock numbers, labelled as such on the slide.
+- **Lines I wrote:**
+  - "Format reference: a creator's 'lesser-known facts' reel."
+  - "@creator · Lesser-known facts"
+  - "@page · Ek din bik jayega, mati ke mol 🎶"
+  - "views across six pages · illustrative"
+
 ## Rulings
 
 - **Ruling:** Day 1 = 8 Dec 2026 (SRK's date, slide 6); launch day = 9 Jan 2027 = Day 33. Why: the deck gives day numbers but only these two dates. If wrong, change `DAY1` in `src/data.js`.
@@ -101,4 +118,5 @@ Source: `D:\ecco\Chairman Book Launch - Roll out.pptx` (TSBI × AAF, 32 slides).
 
 ## Publish (2026-12-02, user asked)
 - Repo github.com/ohkrahul/dhanya (public); Vercel project `dhanya`, Git-connected: a push to `main` deploys production.
+- Main address (2026-12-02, user: "we call it againstallodds"): https://againstallodds-book.vercel.app. againstallodds.vercel.app is held by another Vercel account (403 "already in use"), so the closest free name was used. dhanya-nine still works.
 - Live: https://dhanya-nine.vercel.app/documentary · /archive · /launch-night · demo /dreamers.html (dhanya.vercel.app belongs to another Vercel account, so Vercel assigned dhanya-nine)
