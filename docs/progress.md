@@ -41,6 +41,18 @@ Source: `D:\ecco\Chairman Book Launch - Roll out.pptx` (TSBI × AAF, 32 slides).
 - **Slide 12 headline** → "A Microsite That Gives Every Dream a Voice".
 - **Ruling:** kept the team's Title Case on these two headlines; other headings are sentence case.
 
+## Round 3 (2026-12-02, team notes)
+- **New slide 28, ORM: "Monitoring Sentiment & Managing Conversations".** It holds the three monitoring points and the comment classification and response protocol table.
+  - Copied from the team's screenshot. The slide is in the team's newer deck; my copy of the deck has 32 slides and no ORM.
+  - "Neutral / Harmless → Monitor / ignore…" was hard to read; check it against the deck.
+  - A new "ORM" header link points to the slide.
+  - **Ruling:** the slide is placed after the big reveal and before the close. Why: ORM runs through the whole campaign. If it's wrong, move the `#orm` section in index.html.
+  - **Ruling:** the two "escalate" actions are shown in the accent colour, so the escalation path is visible at a glance.
+- **Removed:** the reaction video creators slide ("Voices that react, reflect and retell", deck 32), on the team's note. Its four photos (public/img/rc-*.webp) are kept in case the slide comes back. The influencer-list link on slide 22 remains.
+- The team asked to check the influencer spelling. It was fixed in round 2 ("INFLUENERS" → "Influencers"); no misspelling is left on the site.
+
+## Rulings
+
 - **Ruling:** Day 1 = 8 Dec 2026 (SRK's date, slide 6); launch day = 9 Jan 2027 = Day 33. Why: the deck gives day numbers but only these two dates. If wrong, change `DAY1` in `src/data.js`.
 - **Ruling:** "The big reveal (launch day)" sits on Day 33 on the strip. Why: the deck says "launch day". It also says it "reveals the book launch date", while the Day 1 videos already say 9 January. **Flag for the team.**
 - **Ruling:** first-wave dates use slide 7 (8–12 Dec), not slide 30 (11–14 Dec). Why: slide 7 matches SRK on 8 Dec and Day 1–5. **Flag for the team.**
