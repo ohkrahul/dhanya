@@ -59,6 +59,12 @@ Source: `D:\ecco\Chairman Book Launch - Roll out.pptx` (TSBI × AAF, 32 slides).
   - Cut from the team's 29.6 s archival interview at 15.2 s (the scene change) to the end: 14.4 s.
   - The black side bars were removed; the picture itself is not cropped.
   - Click 2: route 1 stops and dims (only one video plays at a time; user's note), the clip plays with sound, then copies itself into six page feeds (canvases drawing the one video) named after the deck's six facets, with views climbing to a 2.4M total marked "illustrative".
+- **Six page feeds (user: use the four links, or find others):** each feed is now a different YouTube Short thumbnail that opens the Short in a new tab, not the same frame six times.
+  - User note: only Anil Agarwal may appear in the thumbnails, so an illustrated Short and one showing the interviewer were dropped.
+  - Inspiring Journey: Zup2UD9oPRY. Heroic Highs: wZ_1SBs1UGs. Fun & Humour: cYy5AmPsjew. Spirituality: the singing clip's frame. Family / Friendship: yCuojOn1_HI. Indian Pride: NDTV 6qmgojmMD4A.
+  - **Ruling:** the page names are matched to the shorts by my guess, not by their content. cYy5AmPsjew and yCuojOn1_HI had no readable title.
+  - cYy5AmPsjew and yCuojOn1_HI are the ones to check (no readable title).
+  - Thumbnails from 4:3 YouTube images keep only the video's own frame (the blurred side padding is dropped).
 - **Sound:** follows the clicker both ways and the header sound button. Leaving the slide pauses both videos.
 - **Phones:** native controls, tap to play.
 - **Ruling:** the view and like counts are illustrative mock numbers, labelled as such on the slide.
@@ -67,6 +73,14 @@ Source: `D:\ecco\Chairman Book Launch - Roll out.pptx` (TSBI × AAF, 32 slides).
   - "@creator · Lesser-known facts"
   - "@page · Ek din bik jayega, mati ke mol 🎶"
   - "views across six pages · illustrative"
+
+- **To Sir, With Love (slide 17): film behind the text** (team, "first 10 seconds of Zoho.mp4", as on the ECCO site).
+  - Zoho.mp4 (1:33) cut to its first 10 s, silent, 1280×720, 344 KB. It loops behind the slide under a dark layer and stops when you leave.
+  - The header turns light over it, in all looks.
+  - Silent on purpose: it is a backdrop under the copy. The film's own subtitles ("Woah. It's been 10 years!") and the "Dear Dad / From Ankush" card show through.
+  - Source: D:\ecco\davat\Zoho.mp4.
+
+- **Slide 24 headline** (team): "Talking points: 5 categories" → "Seeding activation: Knowing Anil Agarwal through his journey". This also removes the "5 categories lists 3" mismatch from the open questions.
 
 ## Rulings
 
@@ -86,7 +100,6 @@ Source: `D:\ecco\Chairman Book Launch - Roll out.pptx` (TSBI × AAF, 32 slides).
 - "photograpgh" → "photograph".
 
 ## Still to check in the deck
-- Slide 25 says "Talking points: 5 categories" but lists 3.
 - Slide 25 says "AAO Page"; elsewhere the handle is @againstallodds.
 
 ## Lines I wrote (not in the deck)

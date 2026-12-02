@@ -139,17 +139,15 @@ function bigReveal(tl, el) {
 const fmt = (n) => (n >= 1e6 ? (n / 1e6).toFixed(1) + 'M' : n >= 1e3 ? (n / 1e3).toFixed(1).replace('.0', '') + 'K' : String(Math.round(n)));
 
 /** Content seeding: click → route 1's reel plays with sound and its counts climb; click → it stops, the singing clip plays,
- *  then copies itself into six page feeds (canvases fed from the one video) while the views climb. */
+ *  then six page feeds (different shorts) fly out of its phone while the views climb. */
 function seeding(tl, el) {
   const [r1, r2] = el.querySelectorAll('.seed-r');
   const [v1, v2] = el.querySelectorAll('.reel-vid');
   const minis = [...el.querySelectorAll('.pages6 li')];
-  const ctxs = minis.map((li) => li.querySelector('canvas').getContext('2d'));
   const total = el.querySelector('.seed-total b');
   let raf = 0;
   const draw = () => {
     sync();
-    if (v2.readyState >= 2) ctxs.forEach((c) => c.drawImage(v2, 0, 0, c.canvas.width, c.canvas.height));
     raf = requestAnimationFrame(draw);
   };
   const run = (v, sound) => {
@@ -204,7 +202,15 @@ function seeding(tl, el) {
   };
 }
 
+/** A silent film behind the slide's text (as on the ECCO site): plays while the slide is up, stops when it goes. */
+function bgVideo(tl, el) {
+  const v = el.querySelector('.bg-vid');
+  if (!reduced) v.play().catch(() => {});
+  return () => v.pause();
+}
+
 const own = {
+  tsl: bgVideo,
   seeding,
   open, timeline, 'own-space': ownSpace, 'first-stories': video, continue: video, demo, rubric, hundred, production,
   'then-now': thenNow, 'big-reveal': bigReveal,

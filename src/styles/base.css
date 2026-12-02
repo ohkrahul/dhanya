@@ -342,13 +342,21 @@ main { position: fixed; top: 0; left: 0; right: 0; will-change: transform; }
 @media (prefers-reduced-motion: reduce) { .is-live .hearts i { animation: none; } }
 .pages6 { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.7vw; max-width: calc(22vh * 9 / 16 * 6 + 3.5vw); } /* one row: one clip, six pages */
 .pages6 li { display: grid; gap: 3px; min-width: 0; }
-.pages6 canvas { width: 100%; aspect-ratio: 9 / 16; border-radius: 8px; background: #000000; box-shadow: var(--card-shadow), inset 0 0 0 1px var(--line); }
+.pages6 a { position: relative; display: block; aspect-ratio: 9 / 16; overflow: hidden; border-radius: 8px; background: #000000; box-shadow: var(--card-shadow), inset 0 0 0 1px var(--line); }
+.pages6 a img { width: 100%; height: 100%; object-fit: contain; }
+.pages6 .play { position: absolute; right: 6px; bottom: 6px; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: rgba(0, 0, 0, 0.6); color: #FFFFFF; font-size: 9px; font-style: normal; }
 .pages6 .pg { display: -webkit-box; overflow: hidden; min-height: 2.4em; -webkit-line-clamp: 2; -webkit-box-orient: vertical; font-size: clamp(9px, 0.7vw, 12px); font-weight: 700; line-height: 1.2; }
 .pages6 .pv { font-size: clamp(9px, 0.65vw, 11px); color: var(--text-2); }
 .pages6 .pv b { color: var(--accent); }
 .seed-total { font-size: clamp(13px, 1vw, 17px); color: var(--text-2); }
 .seed-total b { font-family: var(--font-display); font-size: clamp(24px, 2.2vw, 42px); color: var(--accent); }
 .seed-total small { font-size: 0.8em; }
+.bg-vid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.bg-scrim { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(10, 10, 10, 0.9) 0%, rgba(10, 10, 10, 0.78) 45%, rgba(10, 10, 10, 0.35) 100%); }
+.tsl > :not(.bg-vid, .bg-scrim) { position: relative; z-index: 1; color: #F4EEE3; }
+.tsl .label, .tsl h2 em { color: var(--accent); }
+.site-header.on-dark { --text: #F4EEE3; --text-2: rgba(244, 238, 227, 0.72); --header-bg: linear-gradient(rgba(10, 10, 10, 0.85), transparent); } /* over a dark film (Archive's light header would vanish) */
+.tsl .label { color: #E3C48A; }
 .routes2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6vw; }
 .routes3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2vw; }
 .big-n { font-family: var(--font-display); font-weight: var(--display-weight); font-size: clamp(40px, 4vw, 80px); line-height: 1; color: var(--accent); }
