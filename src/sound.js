@@ -31,8 +31,9 @@ addEventListener('pointerdown', unlock, { capture: true });
 addEventListener('keydown', unlock, { capture: true });
 
 // A context unlocked by this very click may still be resuming: sounds scheduled now play the moment it runs.
+const EFFECTS = false; // team note (2026-12-02): no effect sounds (typing ticks, strike swells, chime). Videos keep their sound.
 const ready = () => {
-  if (muted || !ac) return false;
+  if (!EFFECTS || muted || !ac) return false;
   if (ac.state === 'suspended') ac.resume();
   return true;
 };

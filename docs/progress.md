@@ -82,6 +82,8 @@ Source: `D:\ecco\Chairman Book Launch - Roll out.pptx` (TSBI × AAF, 32 slides).
 
 - **Slide 24 headline** (team): "Talking points: 5 categories" → "Seeding activation: Knowing Anil Agarwal through his journey". This also removes the "5 categories lists 3" mismatch from the open questions.
 
+- **Effect sounds off** (team: "remove the tic tic sound"): the typing ticks, the strike swell/bell/spot, the 100-wall chime and the shutter are all silenced through one switch (`EFFECTS` in src/sound.js). The videos keep their sound, and the header sound button still mutes them.
+
 ## Rulings
 
 - **Ruling:** Day 1 = 8 Dec 2026 (SRK's date, slide 6); launch day = 9 Jan 2027 = Day 33. Why: the deck gives day numbers but only these two dates. If wrong, change `DAY1` in `src/data.js`.
