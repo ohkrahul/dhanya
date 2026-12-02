@@ -193,8 +193,27 @@ function seeding(tl, el) {
     .to(o, { v: sum, duration: 2.2, ease: 'power2.out', onUpdate: () => (total.textContent = fmt(o.v)) }, 'r2+=2.2');
 
   if (scrollMode) [v1, v2].forEach((v) => (v.controls = true)); // phones: tap to play, no autoplay with sound
+  // pause / play on each reel (button or a click on the video); one voice at a time
+  const ctl = new AbortController();
+  [v1, v2].forEach((v, i) => {
+    const btn = v.parentElement.querySelector('.reel-toggle');
+    const other = i ? v1 : v2;
+    const show = () => ((btn.textContent = v.paused ? '▶' : '❚❚'), btn.setAttribute('aria-label', v.paused ? 'Play video' : 'Pause video'));
+    const toggle = (e) => {
+      e.stopPropagation();
+      if (!v.paused) return v.pause();
+      other.pause();
+      run(v, true);
+    };
+    btn.addEventListener('click', toggle, { signal: ctl.signal });
+    if (!scrollMode) v.addEventListener('click', toggle, { signal: ctl.signal });
+    v.addEventListener('play', show, { signal: ctl.signal });
+    v.addEventListener('pause', show, { signal: ctl.signal });
+    show();
+  });
   draw();
   return () => {
+    ctl.abort();
     cancelAnimationFrame(raf);
     removeEventListener('aao-mute', onMute);
     v1.pause();
