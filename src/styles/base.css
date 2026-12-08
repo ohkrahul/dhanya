@@ -127,6 +127,11 @@ main { position: fixed; top: 0; left: 0; right: 0; will-change: transform; }
 .sub-2 { visibility: hidden; }
 .sub-or { position: absolute; left: 0; right: 0; bottom: 18%; text-align: center; font-family: var(--font-display); font-size: clamp(28px, 2.6vw, 46px); color: var(--accent); text-shadow: 0 4px 20px rgba(0, 0, 0, 0.8); }
 .first-stories .phone { justify-self: center; --ph: min(72vh, 700px); }
+/* reference reels (slides 5–6): a bigger phone whose screen is 9:16, so the reel fills it, on a soft glow of the reel */
+.ref-stage { position: relative; display: grid; place-items: center; align-self: stretch; }
+.ref-glow { position: absolute; left: 50%; top: 50%; width: 92%; height: 86%; translate: -50% -50%; object-fit: cover; border-radius: 50%; filter: blur(90px) saturate(1.5); opacity: 0.75; pointer-events: none; }
+.phone.ref { position: relative; --ph: min(76vh, 760px); aspect-ratio: 0.5765; }
+.phone.ref .vid-img { object-fit: cover; background: #000000; }
 
 /* ---------- 1 Open --------------------------------------------------------------------------- */
 .open { justify-items: center; text-align: center; gap: 2.4vh; background: var(--open-bg, var(--slide-bg)); }
