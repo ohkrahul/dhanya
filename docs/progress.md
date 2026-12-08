@@ -110,6 +110,8 @@ Revised deck (round 5, 2026-12-08): `D:\ecco\Chairman Book Launch - Roll out (1)
 
 - **Team notes (8 Dec):** the Oprah slide's heading is now "Oprah's POV" ("not a big announcement any more"); its label above becomes "Post launch" so the name isn't repeated. "Why SRK first?" now reads "His unparalleled reach, inspiring journey and invitation to dreamers make him the ideal voice to spark curiosity and set the campaign in motion." (the note's "the set campaign" read as "set the campaign").
 
+- **Reference reels now play on the slides (team: "references add na the 2 videos"):** Stories of Perseverance plays DYPL51lzYDg and The Journey Behind the Dream plays DU229Uzkggr, inside the phone with native controls. They pause when you leave the slide. Downloaded from Instagram and re-encoded to 540×960 (6.1 MB and 3.4 MB, public/video/ref-*.mp4). The "Reference reel ↗" link to the original stays under each.
+
 ## Rulings
 
 - **Ruling (round 5, replaces Day 1 = 8 Dec):** Day 1 = 1 Dec 2026; launch day = 9 Jan 2027 = Day 40. If wrong, change `DAY1` in `src/data.js`.

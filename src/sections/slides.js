@@ -204,8 +204,12 @@ function bgVideo(tl, el) {
   return () => v.pause();
 }
 
+/** A reference reel in a phone (native controls): stops when the slide goes. */
+const refReel = (tl, el) => () => el.querySelector('video').pause();
+
 const own = {
   tsl: bgVideo,
+  perseverance: refReel, reveal: refReel,
   seeding,
   open, timeline, 'own-space': ownSpace, 'first-stories': video, demo, rubric, hundred,
   'then-now': thenNow,
