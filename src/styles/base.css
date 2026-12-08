@@ -96,7 +96,7 @@ main { position: fixed; top: 0; left: 0; right: 0; will-change: transform; }
 .is-zoom .zoomable:not(.is-zoomed) > * { opacity: 0; }
 .zoomable.is-zoomed { position: relative; z-index: 9; }
 
-/* ---------- Phones (social posts, the demo, the P2C) -------------------------------------- */
+/* ---------- Phones (social posts, the demo) -------------------------------------- */
 .phone { --ph: min(66vh, 640px); height: var(--ph); aspect-ratio: 9 / 19.5; padding: calc(var(--ph) * 0.016); border-radius: calc(var(--ph) * 0.07); background: var(--phone-frame); box-shadow: var(--card-shadow), inset 0 0 0 1.5px rgba(255, 255, 255, 0.12); flex: none; }
 .screen { position: relative; height: 100%; overflow: hidden; border-radius: calc(var(--ph) * 0.056); background: var(--screen-bg); color: var(--screen-text); }
 .phones { display: flex; gap: 2.4vw; justify-content: center; align-items: center; }
@@ -154,12 +154,12 @@ main { position: fixed; top: 0; left: 0; right: 0; will-change: transform; }
 .rules .no { color: var(--text-2); text-decoration: line-through; text-decoration-color: var(--accent-2); }
 .rules .yes { padding: 1.6vh 1.2vw; border-radius: var(--radius); background: var(--panel); box-shadow: inset 0 0 0 1px var(--line); }
 
-/* ---------- 3 Timeline: Day 1 to launch (40) + one post-launch column ------------------------------------------------------------ */
+/* ---------- 3 Timeline: Day 1 to launch (40) ------------------------------------------------------------ */
 .tl-head { display: flex; justify-content: space-between; align-items: end; gap: 3vw; }
 .tl-now { display: grid; justify-items: end; gap: 4px; text-align: right; }
 .tl-days { font-family: var(--font-display); font-weight: var(--display-weight); font-size: clamp(24px, 2.2vw, 42px); color: var(--accent); }
 .tl-today { font-size: 13px; color: var(--text-2); }
-.strip { display: grid; grid-template-columns: minmax(170px, 16vw) repeat(41, minmax(0, 1fr)); grid-auto-rows: minmax(22px, 3.3vh); align-items: center; column-gap: 2px; row-gap: 0.5vh; }
+.strip { display: grid; grid-template-columns: minmax(170px, 16vw) repeat(40, minmax(0, 1fr)); grid-auto-rows: minmax(22px, 3.3vh); align-items: center; column-gap: 2px; row-gap: 0.5vh; }
 .sd-label, .sd { grid-row: 1; font-family: var(--font-label); font-size: 10px; color: var(--text-2); text-align: center; }
 .sd-label { text-align: left; letter-spacing: 0.2em; text-transform: uppercase; }
 .sd small { display: block; height: 12px; font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); }
@@ -180,10 +180,6 @@ main { position: fixed; top: 0; left: 0; right: 0; will-change: transform; }
 
 /* ---------- 4–5 Social ------------------------------------------------------------------------- */
 .own-space h2, .first-stories h2 { font-size: clamp(30px, 3.3vw, 62px); }
-
-/* ---------- 6 SRK -------------------------------------------------------------------------------- */
-.srk { grid-template-columns: auto minmax(0, 1fr); }
-.srk-shot .frame { height: min(68vh, 700px); width: auto; }
 
 /* ---------- 7 The first wave ----------------------------------------------------------------- */
 .first-wave { gap: 2.2vh; }
@@ -296,7 +292,7 @@ main { position: fixed; top: 0; left: 0; right: 0; will-change: transform; }
 .pillars5 li { padding: 0.8vh 0; border-top: 1px solid var(--line); font-size: clamp(12px, 0.92vw, 16px); line-height: 1.4; }
 
 /* ---------- 23–26 Seeding ----------------------------------------------------------------------------- */
-.seed { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 3vw; align-items: center; }
+.seed { display: grid; grid-template-columns: minmax(0, 0.42fr) minmax(0, 1.58fr); gap: 3vw; align-items: center; }
 .seed-r { display: flex; gap: 1.4vw; align-items: center; }
 .seed-side { display: grid; gap: 1.4vh; align-content: center; min-width: 0; }
 .seed-copy { display: grid; grid-template-columns: auto 1fr; gap: 0.8vw; align-items: start; font-size: clamp(14px, 1.1vw, 20px); line-height: 1.4; }
@@ -309,20 +305,8 @@ main { position: fixed; top: 0; left: 0; right: 0; will-change: transform; }
 .is-scroll .reel-toggle { display: none; } /* phones use the native controls */
 .reel-vid { cursor: pointer; }
 .reel-top { position: absolute; left: 8%; top: 4%; font-size: clamp(11px, 0.9vw, 15px); font-weight: 700; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6); }
-.reel-side { position: absolute; right: 5%; bottom: 20%; display: grid; gap: 1.6vh; justify-items: center; font-size: clamp(14px, 1.2vw, 22px); text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6); }
-.reel-side li { display: grid; justify-items: center; }
-.reel-side b { font-size: clamp(9px, 0.7vw, 12px); }
 .reel-cap { position: absolute; left: 7%; right: 22%; bottom: 5%; font-size: clamp(10px, 0.8vw, 14px); line-height: 1.35; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7); }
 .reel-cap b { display: block; }
-.hearts { position: absolute; right: 9%; bottom: 34%; pointer-events: none; }
-.hearts i { position: absolute; right: 0; bottom: 0; font-style: normal; color: #FF3B5C; opacity: 0; font-size: clamp(14px, 1.2vw, 22px); }
-.is-live .hearts i { animation: heart 2.4s ease-out infinite; }
-.is-live .hearts i:nth-child(2) { animation-delay: 0.5s; }
-.is-live .hearts i:nth-child(3) { animation-delay: 1s; }
-.is-live .hearts i:nth-child(4) { animation-delay: 1.5s; }
-.is-live .hearts i:nth-child(5) { animation-delay: 2s; }
-@keyframes heart { 0% { opacity: 0; transform: translate(0, 0) scale(0.6); } 15% { opacity: 1; } 100% { opacity: 0; transform: translate(-18px, -16vh) scale(1.2); } }
-@media (prefers-reduced-motion: reduce) { .is-live .hearts i { animation: none; } }
 .pages6 { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.7vw; max-width: calc(22vh * 9 / 16 * 6 + 3.5vw); } /* one row: one clip, six pages */
 .pages6 li { display: grid; gap: 3px; min-width: 0; }
 .pages6 a { position: relative; display: block; aspect-ratio: 9 / 16; overflow: hidden; border-radius: 8px; background: #000000; box-shadow: var(--card-shadow), inset 0 0 0 1px var(--line); }
@@ -347,14 +331,18 @@ main { position: fixed; top: 0; left: 0; right: 0; will-change: transform; }
 .routes3 p { font-size: clamp(15px, 1.2vw, 22px); line-height: 1.4; }
 .routes3 li { grid-template-columns: auto 1fr; align-items: center; column-gap: 1vw; }
 .routes3 .big-n { font-size: clamp(30px, 2.6vw, 50px); }
-.influencers { gap: 2.2vh; }
+.influencers { grid-template-columns: minmax(0, 1fr) auto; column-gap: 3vw; align-items: center; }
+.inf-main { display: grid; gap: 2.2vh; }
+.influencers .phone.ref { --ph: min(70vh, 680px); }
 .people { display: grid; gap: 1.2vh; }
 .people .photo-row { --row-h: 22vh; --sum: 3.72; --gaps: 3vw; }
 .third-party { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); }
 .facets { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6vh 1.6vw; counter-reset: fc; }
 .facets li { counter-increment: fc; display: flex; gap: 10px; padding: 1vh 0; border-top: 1px solid var(--line); font-size: clamp(14px, 1.05vw, 18px); font-weight: 600; }
 .facets li::before { content: counter(fc); color: var(--accent); font-family: var(--font-display); }
-.pages { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8vw; align-items: center; }
+.pages { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.8vw; align-items: center; } /* 7 pages: 3 a row, the last centred */
+.pages figure { flex: 0 0 calc((100% - 1.6vw) / 3); }
+.is-scroll .pages figure { flex-basis: 100%; }
 .pages .frame { width: 100%; background: #FFFFFF; }
 
 /* ---------- 27 #ThenAndNow ------------------------------------------------------------------------------- */
@@ -370,16 +358,6 @@ main { position: fixed; top: 0; left: 0; right: 0; will-change: transform; }
 .phone.post { --ph: min(64vh, 620px); }
 .phone.post .screen { display: grid; place-items: center; background: #000000; }
 .phone.post figure { width: 100%; }
-
-/* ---------- 28 The big reveal ---------------------------------------------------------------------------- */
-.big-reveal { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-.stage { position: relative; display: grid; place-items: center; min-height: 60vh; }
-.ini { display: grid; place-items: center; width: 74px; aspect-ratio: 1; border-radius: 50%; background: var(--accent); color: var(--on-accent); font-family: var(--font-display); font-weight: 700; font-size: 26px; }
-.ini.big { width: 110px; font-size: 38px; }
-.p2c { --ph: min(64vh, 620px); }
-.p2c .screen { display: grid; place-content: center; justify-items: center; gap: 14px; padding: 0 12px; text-align: center; background: radial-gradient(80% 60% at 50% 35%, #3A3125, #0E0E0F); color: #FFFFFF; }
-.p2c-tag { font-family: var(--font-label); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); }
-.p2c-line { font-family: var(--font-display); font-size: clamp(16px, 1.3vw, 24px); line-height: 1.2; }
 
 /* ---------- 29 ORM --------------------------------------------------------------------------------------------- */
 .orm { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); }
@@ -415,24 +393,20 @@ main { position: fixed; top: 0; left: 0; right: 0; will-change: transform; }
 .is-scroll .countdown span { min-width: 0; flex: 1; }
 .is-scroll .tl-head { flex-direction: column; align-items: start; }
 .is-scroll .tl-now { justify-items: start; text-align: left; }
-.is-scroll .strip { display: none; } /* 41 day columns don't fit a phone; the phase cards carry the days */
+.is-scroll .strip { display: none; } /* 40 day columns don't fit a phone; the phase cards carry the days */
 .is-scroll .seed, .is-scroll .seed-r { display: grid; grid-template-columns: 1fr; justify-items: center; }
 .is-scroll .reel { --ph: 70vh; }
 .is-scroll .reel-cap { bottom: 14%; } /* clear of the native controls */
-.is-scroll .reel-side { bottom: 28%; }
 .is-scroll .pages6 { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: none; }
 .is-scroll :is(.tl-cards, .cast, .cards5, .cards6, .pillars5, .routes2, .routes3, .rubric-grid, .facets, .pages) { grid-template-columns: 1fr; }
 .is-scroll .phones { flex-direction: column; }
 .is-scroll .phone, .is-scroll .phones .phone:nth-child(2) { --ph: min(150vw, 600px); align-self: center; }
-.is-scroll .srk-shot .frame { height: auto; width: 100%; }
 .is-scroll .photo-row { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
 .is-scroll .devices { width: 100%; padding: 0; }
 .is-scroll .laptop { display: none; }
 .is-scroll .phone.mini { position: static; --ph: min(150vw, 620px); margin: 0 auto; }
 .is-scroll .funnel li { width: 100%; }
 .is-scroll .wall { width: 100%; }
-.is-scroll .stage { min-height: 0; display: grid; gap: 20px; }
-.is-scroll .p2c { position: static; --ph: min(150vw, 560px); }
 .is-scroll .dir-list div { grid-template-columns: 1fr; }
 .is-scroll .table { font-size: 13px; }
 

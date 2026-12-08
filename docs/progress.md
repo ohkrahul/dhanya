@@ -110,7 +110,13 @@ Revised deck (round 5, 2026-12-08): `D:\ecco\Chairman Book Launch - Roll out (1)
 
 - **Team notes (8 Dec):** the Oprah slide's heading is now "Oprah's POV" ("not a big announcement any more"); its label above becomes "Post launch" so the name isn't repeated. "Why SRK first?" now reads "His unparalleled reach, inspiring journey and invitation to dreamers make him the ideal voice to spark curiosity and set the campaign in motion." (the note's "the set campaign" read as "set the campaign").
 
-- **Reference reels now play on the slides (team: "references add na the 2 videos"):** Stories of Perseverance plays DYPL51lzYDg and The Journey Behind the Dream plays DU229Uzkggr, inside the phone with native controls. They pause when you leave the slide. Downloaded from Instagram and re-encoded to 540×960 (6.1 MB and 3.4 MB, public/video/ref-*.mp4). The "Reference reel ↗" link to the original stays under each.
+- **Reference reels now play on the slides (team: "references add na the 2 videos"):** Stories of Perseverance plays DYPL51lzYDg and The Journey Behind the Dream plays DU229Uzkggr, inside the phone with native controls. They pause when you leave the slide.
+
+- **Removed (user, 8 Dec):** the Oprah's POV slide, the SRK slide ("Last of the stars. First of the lot!", deck 10) and Oprah's POV in the timeline, which drops its row, its card and the "Post" column. The header loses "Oprah's POV". The site now has 24 slides; the timeline has 6 phases on 40 days.
+
+- **More notes (user, 8 Dec):** #ThenAndNow is timeline phase 7, in Oprah's old place, from Day 15 (15 Dec) to launch day. **Flag:** the end date is mine; the note only gave the start. The influencer slide now plays the route-1 creator reel (aao-influencer.mp4) in a phone on the right. Its label drops "Content seeding |" and its heading drops "Seeding activation:". The #ThenAndNow slide loses its "The trend" label. The Content seeding slide has dropped its own copy of the reel (user: "remove the first one since we added in 2nd slide"). Route 1 stays there as a line, because the lede promises two routes, and its "Format reference" note is gone. The slide now takes 2 clicks instead of 3.
+
+- **Third-party seeding (user, 8 Dec):** three more shortlisted pages, indianfinance.in, the_best_motivation_14 and indians (page-5/6/7.webp, cropped from the user's screenshots). The page grid is now 3 across, with the 7th centred. Downloaded from Instagram and re-encoded to 540×960 (6.1 MB and 3.4 MB, public/video/ref-*.mp4). The "Reference reel ↗" link to the original stays under each.
 
 ## Rulings
 

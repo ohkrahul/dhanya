@@ -114,11 +114,11 @@ function thenNow(tl, el) {
 
 const fmt = (n) => (n >= 1e6 ? (n / 1e6).toFixed(1) + 'M' : n >= 1e3 ? (n / 1e3).toFixed(1).replace('.0', '') + 'K' : String(Math.round(n)));
 
-/** Content seeding: click → route 1's reel plays with sound and its counts climb; click → it stops, the singing clip plays,
+/** Content seeding: route 1 is a line (its reel plays on the influencer slide); click → the singing clip plays,
  *  then six page feeds (different shorts) fly out of its phone while the views climb. */
 function seeding(tl, el) {
   const [r1, r2] = el.querySelectorAll('.seed-r');
-  const [v1, v2] = el.querySelectorAll('.reel-vid');
+  const v2 = el.querySelector('.reel-vid');
   const minis = [...el.querySelectorAll('.pages6 li')];
   const total = el.querySelector('.seed-total b');
   let raf = 0;
@@ -134,23 +134,18 @@ function seeding(tl, el) {
   let stage = -1;
   const sync = () => {
     const t = Math.min(tl.time(), window.deck?.state?.target ?? Infinity); // stepping back: switch at once
-    const s = t > tl.labels.r2 + 0.01 ? 2 : t > tl.labels.r1 + 0.01 ? 1 : 0;
+    const s = t > tl.labels.r2 + 0.01 ? 1 : 0;
     if (s === stage || scrollMode) return;
     stage = s;
-    r1.classList.toggle('is-live', s === 1);
-    if (s === 0) v1.pause(), v2.pause();
-    if (s === 1) run(v1, true), v2.pause();
-    if (s === 2) v1.pause(), (v2.currentTime = 0), run(v2, true); // one voice at a time
+    if (s) (v2.currentTime = 0), run(v2, true);
+    else v2.pause();
   };
-  const onMute = () => stage > 0 && ((stage === 1 ? v1 : v2).muted = isMuted());
+  const onMute = () => stage > 0 && (v2.muted = isMuted());
   addEventListener('aao-mute', onMute);
   const count = (b, pos, dur = 1.6) => {
     const o = { v: 0 };
     tl.to(o, { v: +b.dataset.n, duration: dur, ease: 'power2.out', onUpdate: () => (b.textContent = fmt(o.v)) }, pos);
   };
-
-  tl.addLabel('r1', '>+0.1');
-  el.querySelectorAll('.seed-r1 .reel-side b').forEach((b) => count(b, 'r1+=0.3', 2.4));
 
   tl.addLabel('r2', '>+0.1').to(r1, { opacity: 0.45, duration: 0.6 }, 'r2');
   config.enter(tl, [r2.querySelector('.phone'), r2.querySelector('.seed-copy')], 'r2');
@@ -168,31 +163,26 @@ function seeding(tl, el) {
   tl.from(el.querySelector('.seed-total'), { opacity: 0, y: 16, duration: 0.6 }, 'r2+=2.2')
     .to(o, { v: sum, duration: 2.2, ease: 'power2.out', onUpdate: () => (total.textContent = fmt(o.v)) }, 'r2+=2.2');
 
-  if (scrollMode) [v1, v2].forEach((v) => (v.controls = true)); // phones: tap to play, no autoplay with sound
-  // pause / play on each reel (button or a click on the video); one voice at a time
+  if (scrollMode) v2.controls = true; // phones: tap to play, no autoplay with sound
+  // pause / play on the reel (button or a click on the video)
   const ctl = new AbortController();
-  [v1, v2].forEach((v, i) => {
-    const btn = v.parentElement.querySelector('.reel-toggle');
-    const other = i ? v1 : v2;
-    const show = () => ((btn.textContent = v.paused ? '▶' : '❚❚'), btn.setAttribute('aria-label', v.paused ? 'Play video' : 'Pause video'));
-    const toggle = (e) => {
-      e.stopPropagation();
-      if (!v.paused) return v.pause();
-      other.pause();
-      run(v, true);
-    };
-    btn.addEventListener('click', toggle, { signal: ctl.signal });
-    if (!scrollMode) v.addEventListener('click', toggle, { signal: ctl.signal });
-    v.addEventListener('play', show, { signal: ctl.signal });
-    v.addEventListener('pause', show, { signal: ctl.signal });
-    show();
-  });
+  const btn = v2.parentElement.querySelector('.reel-toggle');
+  const show = () => ((btn.textContent = v2.paused ? '▶' : '❚❚'), btn.setAttribute('aria-label', v2.paused ? 'Play video' : 'Pause video'));
+  const toggle = (e) => {
+    e.stopPropagation();
+    if (!v2.paused) return v2.pause();
+    run(v2, true);
+  };
+  btn.addEventListener('click', toggle, { signal: ctl.signal });
+  if (!scrollMode) v2.addEventListener('click', toggle, { signal: ctl.signal });
+  v2.addEventListener('play', show, { signal: ctl.signal });
+  v2.addEventListener('pause', show, { signal: ctl.signal });
+  show();
   draw();
   return () => {
     ctl.abort();
     cancelAnimationFrame(raf);
     removeEventListener('aao-mute', onMute);
-    v1.pause();
     v2.pause();
   };
 }
@@ -209,7 +199,7 @@ const refReel = (tl, el) => () => el.querySelector('video').pause();
 
 const own = {
   tsl: bgVideo,
-  perseverance: refReel, reveal: refReel,
+  perseverance: refReel, reveal: refReel, influencers: refReel,
   seeding,
   open, timeline, 'own-space': ownSpace, 'first-stories': video, demo, rubric, hundred,
   'then-now': thenNow,

@@ -39,8 +39,7 @@ const lists = {
     }).join('');
     const rows = phases.map((p, i) => `<span class="sr-name" style="grid-row:${i + 2}"><b>${i + 1}</b> ${p.name}</span>`
       + `<i class="bar" style="grid-row:${i + 2};grid-column:${p.from + 1} / ${p.to + 2}"></i>`).join('');
-    const post = `<span class="sd is-post" style="grid-column:${DAYS + 2}"><small>Post</small><b>›</b></span>`; // Oprah's POV, after launch
-    return `<span class="sd-label">Day</span>${head}${post}${rows}<span class="today" hidden></span>`;
+    return `<span class="sd-label">Day</span>${head}${rows}<span class="today" hidden></span>`;
   },
 };
 
