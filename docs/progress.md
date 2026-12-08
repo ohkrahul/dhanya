@@ -102,7 +102,7 @@ Revised deck (round 5, 2026-12-08): `D:\ecco\Chairman Book Launch - Roll out (1)
 - **Header:** Campaign · The People · 100 Stories · Contest · Seeding · Oprah's POV · ORM.
 - **Timeline at short screens:** the strip tightens below 800 px height so the 7 cards clear the presenter bar at 1280×720; the name column is wider so "The People Behind the Journey" fits in the Archive look.
 - **Ruling:** Day 1 = 1 Dec 2026, launch 9 Jan 2027 = Day 40. Why: the deck puts SRK on Day 17 and on 17 December. **Flag: Day 1 is already past** (today, 8 Dec, is Day 8 on the strip).
-- **Ruling:** Content seeding (15–30) is listed before the 100 stories (17 to launch) so the phases run in start-day order.
+- **Team note (8 Dec):** content seeding runs Day 1 to launch day (the deck said 15–30). It is listed after the 100 stories, in the deck's order.
 - **Ruling:** the reaction video creators slide (deck 31) stays removed per round 3; the deck still has it unchanged.
 - **Flag:** slide 29 still dates the first wave 11–14 December, while slides 10–11 say 17 December. The site uses 17 December.
 - **Flag:** the deck's bio line reads as one string, "Dreamt. Fought. Won...@againstallodds". The second phone, labelled "their page", shows it added to a creator's existing bio.
