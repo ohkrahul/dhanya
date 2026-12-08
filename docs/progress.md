@@ -1,6 +1,7 @@
 # Against All Odds: Chairman book-launch pitch. Progress ledger
 
 Source: `D:\ecco\Chairman Book Launch - Roll out.pptx` (TSBI × AAF, 32 slides). Plan approved 2026-12-02.
+Revised deck (round 5, 2026-12-08): `D:\ecco\Chairman Book Launch - Roll out (1).pptx` (32 slides, four marked "SLIDE TO BE DELETED").
 
 ## Round 1 (2026-12-02)
 - **Pitch site:** 29 slides, built on the Davat engine (`src/deck.js`, `zoom.js`).
@@ -86,11 +87,31 @@ Source: `D:\ecco\Chairman Book Launch - Roll out.pptx` (TSBI × AAF, 32 slides).
 
 - **Pause/play on the seeding reels** (team: "add a control to stop it"): a button in each reel's top-right, or a click on the video, pauses or plays it. The slide doesn't change; playing one pauses the other. Phones keep the native controls.
 
+## Round 5 (2026-12-08): revised deck "Roll out (1)", copy and flow
+- **New flow** (deck slide 3): Own the space (Day 1) → Stories of Perseverance (Days 1–5) → The Journey Behind the Dream (Day 6) → The People Behind the Journey (Days 7–16) → the 100 stories begin with SRK (Day 17 to launch) → Content seeding (Days 15–30) → Oprah's POV (post launch).
+- **Timeline:** 7 phases with the deck's text; the strip is now 40 days plus a "Post" column for Oprah's POV.
+- **New slide 5, Stories of Perseverance** (deck 5): the deck's text, the dreamers image in a phone, and a link to the deck's reference reel.
+- **Slide 6, The Journey Behind the Dream** (deck 6): replaces the old Day 6 reveal. The old P2C chip and talking points are gone (not in the new deck); the deck's reference reel is linked.
+- **To Sir, With Love → The People Behind the Journey** (deck 7–8): the new lede; the "— To Sir, with love" sign is removed; the Zoho film backdrop stays. The five lists are the deck's new six questions each, in the deck's order (Family, Celebrities, Organizational staff, CEO friends, House staff).
+- **The first stories** (deck 9) moved after The People and now opens the "100 Stories" chapter, with the deck's two new closing lines as the subtitles. SRK (deck 10) and the first wave (deck 11) take 17 December 2026.
+- **Own the space** (deck 4): the bio is "Dreamt. Fought. Won...@againstallodds", "as an addition to their existing bio".
+- **A Moment with the Author** (deck 18): the signed copy plus the Chairman's personal note.
+- **Oprah's POV, post launch** (deck 28) replaces The Big Reveal (deck 27, "to be deleted"). The call and the reveal steps are gone; one P2C phone remains.
+- **ORM:** "Monitor; ignore where no response is needed" (deck 32).
+- **Removed** (deck 19, 20, 21 marked "to be deleted"; old slide 22 gone): Shoot & production, Shoot plan, Deliverables, and "The 100 stories continue" with round 2's influencer categories and sheet link. All of it is in git if it comes back.
+- **Header:** Campaign · The People · 100 Stories · Contest · Seeding · Oprah's POV · ORM.
+- **Timeline at short screens:** the strip tightens below 800 px height so the 7 cards clear the presenter bar at 1280×720; the name column is wider so "The People Behind the Journey" fits in the Archive look.
+- **Ruling:** Day 1 = 1 Dec 2026, launch 9 Jan 2027 = Day 40. Why: the deck puts SRK on Day 17 and on 17 December. **Flag: Day 1 is already past** (today, 8 Dec, is Day 8 on the strip).
+- **Ruling:** Content seeding (15–30) is listed before the 100 stories (17 to launch) so the phases run in start-day order.
+- **Ruling:** the reaction video creators slide (deck 31) stays removed per round 3; the deck still has it unchanged.
+- **Flag:** slide 29 still dates the first wave 11–14 December, while slides 10–11 say 17 December. The site uses 17 December.
+- **Flag:** the deck's bio line reads as one string, "Dreamt. Fought. Won...@againstallodds". The second phone, labelled "their page", shows it added to a creator's existing bio.
+- **Lines I wrote:** "Reference reel ↗"; "Oprah's POV, after the launch"; "Post" on the strip; "The contest" as that slide's label; the first-stories heading "The 100 stories begin" (taken from deck slide 3's phase name).
+
 ## Rulings
 
-- **Ruling:** Day 1 = 8 Dec 2026 (SRK's date, slide 6); launch day = 9 Jan 2027 = Day 33. Why: the deck gives day numbers but only these two dates. If wrong, change `DAY1` in `src/data.js`.
-- **Ruling:** "The big reveal (launch day)" sits on Day 33 on the strip. Why: the deck says "launch day". It also says it "reveals the book launch date", while the Day 1 videos already say 9 January. **Flag for the team.**
-- **Ruling:** first-wave dates use slide 7 (8–12 Dec), not slide 30 (11–14 Dec). Why: slide 7 matches SRK on 8 Dec and Day 1–5. **Flag for the team.**
+- **Ruling (round 5, replaces Day 1 = 8 Dec):** Day 1 = 1 Dec 2026; launch day = 9 Jan 2027 = Day 40. If wrong, change `DAY1` in `src/data.js`.
+- **Ruling (round 5):** first-wave dates use slides 10–11 (17 Dec to launch), not slide 29 (11–14 Dec). **Flag for the team.**
 - **Ruling:** slide 30's six celebrity photos are shown unnamed, as in the deck.
 - **Ruling:** the "The 100" deck slide became two slides, the wall and the six launch moments. Why: they didn't fit one screen.
 - **Ruling:** #ThenAndNow slider pictures are two bands cut from the deck's post. The full post is shown uncut beside the slider.
@@ -112,10 +133,7 @@ Source: `D:\ecco\Chairman Book Launch - Roll out.pptx` (TSBI × AAF, 32 slides).
 - "Moments that honour their journeys"
 - "Five voices. One man."
 - "Who does what"
-- "Voices that react, reflect and retell"
-- "— To Sir, with love"
 - "Try it · the microsite, live"
-- "See the full influencer list ↗"
 - "Open full screen ↗"
 - "9th January 2027 · Mumbai"
 - "Thank you"

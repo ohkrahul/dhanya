@@ -5,7 +5,7 @@ import './styles/base.css';
 
 import * as deck from './deck.js';
 import * as slides from './sections/slides.js';
-import { audiences, chapters, phases, DAY1, LAUNCH, DAY } from './data.js';
+import { audiences, chapters, phases, DAY1, LAUNCH, DAY, DAYS } from './data.js';
 
 // Three looks of one pitch: /documentary, /archive, /launch-night (or ?v=). Same slides and copy; each look brings
 // its own CSS (palette, type) and motion. T, or the look's name in the presenter bar, switches on the same slide.
@@ -20,7 +20,6 @@ const fromQuery = new URLSearchParams(location.search).get('v');
 const look = names.includes(fromPath) ? fromPath : names.includes(fromQuery) ? fromQuery : 'documentary';
 document.documentElement.dataset.variant = look;
 
-const DAYS = Math.round((LAUNCH - DAY1) / DAY) + 1; // Day 1 (8 Dec 2026) … launch day (9 Jan 2027) = 33
 const fmt = (d) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'Asia/Kolkata' });
 // the five audiences colour the 100 wall; this spreads them so no column or row repeats a colour
 const cat = (i) => (i * 3 + Math.floor(i / 10)) % 5;
@@ -40,7 +39,8 @@ const lists = {
     }).join('');
     const rows = phases.map((p, i) => `<span class="sr-name" style="grid-row:${i + 2}"><b>${i + 1}</b> ${p.name}</span>`
       + `<i class="bar" style="grid-row:${i + 2};grid-column:${p.from + 1} / ${p.to + 2}"></i>`).join('');
-    return `<span class="sd-label">Day</span>${head}${rows}<span class="today" hidden></span>`;
+    const post = `<span class="sd is-post" style="grid-column:${DAYS + 2}"><small>Post</small><b>›</b></span>`; // Oprah's POV, after launch
+    return `<span class="sd-label">Day</span>${head}${post}${rows}<span class="today" hidden></span>`;
   },
 };
 

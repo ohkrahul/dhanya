@@ -37,7 +37,6 @@ h3 { font-size: clamp(16px, 1.3vw, 24px); line-height: 1.1; }
 .note { font-size: clamp(13px, 0.95vw, 16px); font-style: italic; color: var(--text-2); }
 .small { font-size: clamp(12px, 0.86vw, 15px); line-height: 1.5; color: var(--text-2); }
 .link { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
-.chip { justify-self: start; padding: 6px 14px; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-size: 13px; font-weight: 700; }
 .p-n { font-family: var(--font-display); font-weight: var(--display-weight); line-height: 1; color: var(--accent); }
 
 /* ---------- Deck frame ---------------------------------------------------------------- */
@@ -51,7 +50,7 @@ main { position: fixed; top: 0; left: 0; right: 0; will-change: transform; }
 .frame img { width: 100%; height: 100%; object-fit: contain; }
 .flash { position: fixed; inset: 0; z-index: 38; background: var(--flash); opacity: 0; pointer-events: none; }
 .why { display: grid; gap: 0.6vh; padding: 1.8vh 1.3vw; border-left: 4px solid var(--accent); background: var(--panel); border-radius: 0 var(--radius) var(--radius) 0; }
-.why b, .points b { font-family: var(--font-label); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
+.why b { font-family: var(--font-label); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
 .why p { font-size: clamp(13px, 1vw, 17px); line-height: 1.5; }
 .principle { max-width: 110ch; padding: 1.4vh 1.2vw; border-left: 3px solid var(--accent); background: var(--panel); font-size: clamp(13px, 1vw, 17px); line-height: 1.5; }
 .principle b { color: var(--accent); }
@@ -127,7 +126,7 @@ main { position: fixed; top: 0; left: 0; right: 0; will-change: transform; }
 .sub { position: absolute; left: 7%; right: 7%; bottom: 7%; padding: 10px 12px; border-radius: 10px; background: rgba(0, 0, 0, 0.66); font-size: clamp(13px, 1.02vw, 17px); line-height: 1.45; font-weight: 600; }
 .sub-2 { visibility: hidden; }
 .sub-or { position: absolute; left: 0; right: 0; bottom: 18%; text-align: center; font-family: var(--font-display); font-size: clamp(28px, 2.6vw, 46px); color: var(--accent); text-shadow: 0 4px 20px rgba(0, 0, 0, 0.8); }
-.first-stories .phone, .continue .phone { justify-self: center; --ph: min(72vh, 700px); }
+.first-stories .phone { justify-self: center; --ph: min(72vh, 700px); }
 
 /* ---------- 1 Open --------------------------------------------------------------------------- */
 .open { justify-items: center; text-align: center; gap: 2.4vh; background: var(--open-bg, var(--slide-bg)); }
@@ -150,12 +149,12 @@ main { position: fixed; top: 0; left: 0; right: 0; will-change: transform; }
 .rules .no { color: var(--text-2); text-decoration: line-through; text-decoration-color: var(--accent-2); }
 .rules .yes { padding: 1.6vh 1.2vw; border-radius: var(--radius); background: var(--panel); box-shadow: inset 0 0 0 1px var(--line); }
 
-/* ---------- 3 Timeline: the 33 days ------------------------------------------------------------ */
+/* ---------- 3 Timeline: Day 1 to launch (40) + one post-launch column ------------------------------------------------------------ */
 .tl-head { display: flex; justify-content: space-between; align-items: end; gap: 3vw; }
 .tl-now { display: grid; justify-items: end; gap: 4px; text-align: right; }
 .tl-days { font-family: var(--font-display); font-weight: var(--display-weight); font-size: clamp(24px, 2.2vw, 42px); color: var(--accent); }
 .tl-today { font-size: 13px; color: var(--text-2); }
-.strip { display: grid; grid-template-columns: minmax(150px, 14vw) repeat(33, minmax(0, 1fr)); grid-auto-rows: minmax(22px, 3.3vh); align-items: center; column-gap: 2px; row-gap: 0.5vh; }
+.strip { display: grid; grid-template-columns: minmax(170px, 16vw) repeat(41, minmax(0, 1fr)); grid-auto-rows: minmax(22px, 3.3vh); align-items: center; column-gap: 2px; row-gap: 0.5vh; }
 .sd-label, .sd { grid-row: 1; font-family: var(--font-label); font-size: 10px; color: var(--text-2); text-align: center; }
 .sd-label { text-align: left; letter-spacing: 0.2em; text-transform: uppercase; }
 .sd small { display: block; height: 12px; font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); }
@@ -171,14 +170,11 @@ main { position: fixed; top: 0; left: 0; right: 0; will-change: transform; }
 .tl-cards b { font-size: clamp(11px, 0.85vw, 14px); line-height: 1.2; }
 .tl-cards small { font-family: var(--font-label); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
 .tl-cards p { font-size: clamp(10.5px, 0.76vw, 13px); line-height: 1.4; color: var(--text-2); }
+/* short screens (1280×720, 1366×768): tighten the strip so the 7 cards clear the presenter bar */
+@media (max-height: 800px) { .strip { grid-auto-rows: 19px; row-gap: 2px; } }
 
 /* ---------- 4–5 Social ------------------------------------------------------------------------- */
 .own-space h2, .first-stories h2 { font-size: clamp(30px, 3.3vw, 62px); }
-.continue h2 { font-size: clamp(22px, 2.1vw, 40px); line-height: 1.25; }
-.continue .genres-head { margin-top: 1.6vh; }
-.genres { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.8vw; padding: 0; list-style: none; }
-.genres li { display: flex; align-items: center; gap: 0.9vw; padding: 1.4vh 1vw; border-radius: var(--radius); background: var(--panel); box-shadow: inset 0 0 0 1px var(--line); font-size: clamp(14px, 1.1vw, 20px); }
-.genres .big-n { font-size: clamp(24px, 2vw, 40px); }
 
 /* ---------- 6 SRK -------------------------------------------------------------------------------- */
 .srk { grid-template-columns: auto minmax(0, 1fr); }
@@ -201,10 +197,6 @@ main { position: fixed; top: 0; left: 0; right: 0; will-change: transform; }
 
 /* ---------- 8 Reveal ------------------------------------------------------------------------------ */
 .side { display: grid; gap: 2vh; align-content: center; }
-.points { display: grid; gap: 1vh; padding: 2.4vh 1.6vw; border-radius: var(--radius); background: var(--panel); box-shadow: inset 0 0 0 1px var(--line); }
-.points ol { display: grid; gap: 1vh; counter-reset: tp; }
-.points li { counter-increment: tp; display: grid; grid-template-columns: 28px 1fr; font-size: clamp(14px, 1.05vw, 18px); line-height: 1.45; }
-.points li::before { content: counter(tp); font-family: var(--font-display); color: var(--accent); }
 
 /* ---------- 9 Contest KV ---------------------------------------------------------------------- */
 .contest { justify-items: center; text-align: center; }
@@ -285,7 +277,7 @@ main { position: fixed; top: 0; left: 0; right: 0; will-change: transform; }
 
 /* ---------- 16 Moments --------------------------------------------------------------------------------- */
 .cards6 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2vw; }
-.cards6 li, .pillars5 > div, .days5 li, .routes2 li, .routes3 li { display: grid; gap: 1vh; align-content: start; padding: 2.4vh 1.3vw; border-radius: var(--radius); background: var(--panel); box-shadow: inset 0 0 0 1px var(--line); }
+.cards6 li, .pillars5 > div, .routes2 li, .routes3 li { display: grid; gap: 1vh; align-content: start; padding: 2.4vh 1.3vw; border-radius: var(--radius); background: var(--panel); box-shadow: inset 0 0 0 1px var(--line); }
 .cards6 b { font-family: var(--font-display); font-weight: var(--display-weight); text-transform: var(--case); font-size: clamp(18px, 1.5vw, 28px); color: var(--accent); }
 .cards6 p { font-size: clamp(13px, 1vw, 17px); line-height: 1.5; color: var(--text-2); }
 
@@ -293,28 +285,10 @@ main { position: fixed; top: 0; left: 0; right: 0; will-change: transform; }
 .tsl { justify-items: center; text-align: center; }
 .tsl-title { max-width: 22ch; font-size: clamp(38px, 4.6vw, 90px); }
 .tsl-lede { text-align: center; }
-.tsl-sign { font-family: var(--font-display); font-style: italic; font-size: clamp(20px, 1.8vw, 34px); color: var(--accent); }
 
 .pillars5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1vw; }
 .pillars5 h3 { color: var(--accent); }
 .pillars5 li { padding: 0.8vh 0; border-top: 1px solid var(--line); font-size: clamp(12px, 0.92vw, 16px); line-height: 1.4; }
-
-/* ---------- 19 Production ----------------------------------------------------------------------------- */
-.production { gap: 2.2vh; }
-.stats4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1vw; }
-.stats4 li { display: grid; padding: 1.4vh 1vw; border-left: 3px solid var(--accent); }
-.stats4 b { font-family: var(--font-display); font-weight: var(--display-weight); font-size: clamp(40px, 4.2vw, 80px); line-height: 1; color: var(--accent); }
-.stats4 span { font-family: var(--font-label); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-2); }
-
-/* ---------- 20 Shoot plan --------------------------------------------------------------------------------- */
-.shoot-plan { gap: 2.2vh; }
-.days5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1vw; }
-.days5 .day { font-family: var(--font-label); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); }
-.days5 b { font-family: var(--font-display); font-weight: var(--display-weight); font-size: clamp(17px, 1.35vw, 25px); }
-.days5 small { font-size: clamp(11px, 0.8vw, 13.5px); font-weight: 600; color: var(--accent); }
-.days5 p { font-size: clamp(11px, 0.8vw, 13.5px); line-height: 1.45; color: var(--text-2); }
-
-.tables2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3vw; align-items: start; }
 
 /* ---------- 23–26 Seeding ----------------------------------------------------------------------------- */
 .seed { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 3vw; align-items: center; }
@@ -394,23 +368,10 @@ main { position: fixed; top: 0; left: 0; right: 0; will-change: transform; }
 
 /* ---------- 28 The big reveal ---------------------------------------------------------------------------- */
 .big-reveal { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-.reveal-steps { display: grid; gap: 1.2vh; }
-.reveal-steps li { display: grid; gap: 0.6vh; padding: 1.6vh 1.2vw; border-radius: var(--radius); background: var(--panel); box-shadow: inset 0 0 0 1px var(--line); }
-.reveal-steps b { font-family: var(--font-label); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
-.reveal-steps p { font-size: clamp(12.5px, 0.95vw, 16px); line-height: 1.45; color: var(--text-2); }
 .stage { position: relative; display: grid; place-items: center; min-height: 60vh; }
-.call { width: min(100%, 640px); display: grid; gap: 1.4vh; padding: 1.6vh; border-radius: 18px; background: #121214; color: #F4F4F5; box-shadow: var(--card-shadow); }
-.call-top { font-size: 13px; color: #B4B4BA; }
-.rec { color: #E5484D; font-weight: 700; }
-.call-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.call-tiles div { display: grid; place-items: center; gap: 10px; aspect-ratio: 4 / 3; border-radius: 12px; background: linear-gradient(160deg, #2A2A2E, #18181B); }
-.call-tiles b { font-size: 13px; font-weight: 600; }
 .ini { display: grid; place-items: center; width: 74px; aspect-ratio: 1; border-radius: 50%; background: var(--accent); color: var(--on-accent); font-family: var(--font-display); font-weight: 700; font-size: 26px; }
 .ini.big { width: 110px; font-size: 38px; }
-.call-bar { display: flex; justify-content: center; gap: 14px; }
-.call-bar i { width: 38px; height: 38px; border-radius: 50%; background: #2A2A2E; }
-.call-bar .end { background: #E5484D; }
-.p2c { --ph: min(56vh, 540px); position: absolute; right: 0; bottom: 0; }
+.p2c { --ph: min(64vh, 620px); }
 .p2c .screen { display: grid; place-content: center; justify-items: center; gap: 14px; padding: 0 12px; text-align: center; background: radial-gradient(80% 60% at 50% 35%, #3A3125, #0E0E0F); color: #FFFFFF; }
 .p2c-tag { font-family: var(--font-label); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); }
 .p2c-line { font-family: var(--font-display); font-size: clamp(16px, 1.3vw, 24px); line-height: 1.2; }
@@ -443,20 +404,19 @@ main { position: fixed; top: 0; left: 0; right: 0; will-change: transform; }
 .is-scroll main { position: relative; will-change: auto; }
 .is-scroll .slide { height: auto; min-height: 0; overflow: clip; display: flex; flex-direction: column; gap: 22px; padding: calc(var(--hdr) + 32px) var(--gut) 56px; }
 .is-scroll h2 { font-size: clamp(28px, 8vw, 52px); }
-.is-scroll .continue h2 { font-size: 24px; }
 .is-scroll .site-header { background: var(--veil); backdrop-filter: blur(12px); gap: 12px; }
 .is-scroll .open { min-height: 100svh; justify-content: center; align-items: center; }
 .is-scroll .open-title { font-size: clamp(48px, 15vw, 96px); }
 .is-scroll .countdown span { min-width: 0; flex: 1; }
 .is-scroll .tl-head { flex-direction: column; align-items: start; }
 .is-scroll .tl-now { justify-items: start; text-align: left; }
-.is-scroll .strip { display: none; } /* 33 day columns don't fit a phone; the phase cards carry the days */
+.is-scroll .strip { display: none; } /* 41 day columns don't fit a phone; the phase cards carry the days */
 .is-scroll .seed, .is-scroll .seed-r { display: grid; grid-template-columns: 1fr; justify-items: center; }
 .is-scroll .reel { --ph: 70vh; }
 .is-scroll .reel-cap { bottom: 14%; } /* clear of the native controls */
 .is-scroll .reel-side { bottom: 28%; }
 .is-scroll .pages6 { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: none; }
-.is-scroll :is(.tl-cards, .cast, .cards5, .cards6, .pillars5, .days5, .routes2, .routes3, .tables2, .rubric-grid, .facets, .pages) { grid-template-columns: 1fr; }
+.is-scroll :is(.tl-cards, .cast, .cards5, .cards6, .pillars5, .routes2, .routes3, .rubric-grid, .facets, .pages) { grid-template-columns: 1fr; }
 .is-scroll .phones { flex-direction: column; }
 .is-scroll .phone, .is-scroll .phones .phone:nth-child(2) { --ph: min(150vw, 600px); align-self: center; }
 .is-scroll .srk-shot .frame { height: auto; width: 100%; }
@@ -470,7 +430,6 @@ main { position: fixed; top: 0; left: 0; right: 0; will-change: transform; }
 .is-scroll .p2c { position: static; --ph: min(150vw, 560px); }
 .is-scroll .dir-list div { grid-template-columns: 1fr; }
 .is-scroll .table { font-size: 13px; }
-.is-scroll .stats4 { grid-template-columns: 1fr 1fr; }
 
 @media (prefers-reduced-motion: reduce) {
   .sound-btn i { animation: none !important; }

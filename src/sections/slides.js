@@ -3,7 +3,7 @@ import { SplitText } from 'gsap/SplitText';
 import { slide, config, scrollMode, reduced } from '../deck.js';
 import { hoverZoom } from '../zoom.js';
 import { play, typing, cue, isMuted } from '../sound.js';
-import { DAY1, LAUNCH, DAY } from '../data.js';
+import { DAY1, LAUNCH, DAY, DAYS } from '../data.js';
 
 // Every slide's build: the shared behaviour (creatives enlarge on hover) plus its own.
 
@@ -27,15 +27,15 @@ function open(tl, el) {
     .from(el.querySelector('.open-foot'), { opacity: 0, y: 20, duration: 1, ease: 'power3.out' }, t + 0.7);
 }
 
-/** Timeline: today against Day 1; then one phase per click, its bar drawn along the 33 days. */
+/** Timeline: today against Day 1; then one phase per click, its bar drawn along the days to launch. */
 function timeline(tl, el) {
-  const day = Math.floor((Date.now() - DAY1) / DAY) + 1; // Day 1 = 8 Dec 2026
+  const day = Math.floor((Date.now() - DAY1) / DAY) + 1; // Day 1 = 1 Dec 2026
   const left = Math.ceil((LAUNCH - Date.now()) / DAY);
   const today = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' });
   el.querySelector('.tl-days').textContent = left > 0 ? `${left} days to launch` : 'Launch day';
-  el.querySelector('.tl-today').textContent = day < 1 ? `Today, ${today} · Day 1 is in ${1 - day} day${day === 0 ? '' : 's'}` : `Today, ${today} · Day ${Math.min(day, 33)}`;
+  el.querySelector('.tl-today').textContent = day < 1 ? `Today, ${today} · Day 1 is in ${1 - day} day${day === 0 ? '' : 's'}` : `Today, ${today} · Day ${Math.min(day, DAYS)}`;
   const mark = el.querySelector('.today');
-  mark.hidden = day < 1 || day > 33;
+  mark.hidden = day < 1 || day > DAYS;
   if (!mark.hidden) mark.style.gridColumn = String(day + 1);
 
   const names = el.querySelectorAll('.sr-name');
@@ -101,14 +101,6 @@ function hundred(tl, el) {
   cue(tl, () => play('chime'), `reveal+=${0.025 * 100 + 0.3}`);
 }
 
-/** Production: the numbers count up. */
-function production(tl, el) {
-  el.querySelectorAll('.count').forEach((s) => {
-    const o = { v: 0 };
-    tl.to(o, { v: +s.dataset.to, duration: 1.4, ease: 'power2.out', onUpdate: () => (s.textContent = Math.round(o.v)) }, 0.6);
-  });
-}
-
 /** #ThenAndNow: a sweep shows it's draggable; the slider (or arrow keys on it) moves the line. */
 function thenNow(tl, el) {
   const box = el.querySelector('.compare');
@@ -118,22 +110,6 @@ function thenNow(tl, el) {
   if (!reduced) tl.to(o, { keyframes: { x: [50, 18, 82, 50] }, duration: 2.6, ease: 'sine.inOut', onUpdate: () => set(o.x) }, 1.2);
   range.addEventListener('input', () => set(+range.value));
   cue(tl, () => play('shutter'), 1.2);
-}
-
-/** The big reveal: the call is live (its clock runs); click → Oprah's camera takeover. */
-function bigReveal(tl, el) {
-  const clock = el.querySelector('.call-time');
-  const t0 = Date.now();
-  const timer = setInterval(() => {
-    const s = Math.floor((Date.now() - t0) / 1000);
-    clock.textContent = `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
-  }, 1000);
-  tl.addLabel('p2c', '>+0.1')
-    .to(el.querySelector('.rs-1'), { opacity: 0.4, duration: 0.5 }, 'p2c')
-    .to(el.querySelector('.call'), { opacity: 0.35, scale: 0.92, duration: 0.7, ease: 'power2.inOut' }, 'p2c');
-  config.enter(tl, [el.querySelector('.rs-2'), el.querySelector('.p2c')], 'p2c+=0.2');
-  cue(tl, () => play('shutter'), 'p2c+=0.3');
-  return () => clearInterval(timer);
 }
 
 const fmt = (n) => (n >= 1e6 ? (n / 1e6).toFixed(1) + 'M' : n >= 1e3 ? (n / 1e3).toFixed(1).replace('.0', '') + 'K' : String(Math.round(n)));
@@ -231,8 +207,8 @@ function bgVideo(tl, el) {
 const own = {
   tsl: bgVideo,
   seeding,
-  open, timeline, 'own-space': ownSpace, 'first-stories': video, continue: video, demo, rubric, hundred, production,
-  'then-now': thenNow, 'big-reveal': bigReveal,
+  open, timeline, 'own-space': ownSpace, 'first-stories': video, demo, rubric, hundred,
+  'then-now': thenNow,
 };
 
 function zoom(el) {

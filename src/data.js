@@ -1,10 +1,11 @@
-// Lists from the deck (D:\ecco\Chairman Book Launch - Roll out.pptx), word for word. Shared by the pitch and the demo.
+// Lists from the deck (D:\ecco\Chairman Book Launch - Roll out (1).pptx, revised 8 Dec), word for word. Shared by the pitch and the demo.
 
 export const DAY = 864e5;
-export const DAY1 = new Date('2026-12-08T00:00:00+05:30'); // deck slide 6: SRK opens the campaign on 8 December 2026
-export const LAUNCH = new Date('2027-01-09T00:00:00+05:30'); // the closing lines: "see you on 9th January 2027"
+export const DAY1 = new Date('2026-12-01T00:00:00+05:30'); // deck slides 3 + 10: SRK opens the 100 stories on Day 17 = 17 December 2026
+export const LAUNCH = new Date('2027-01-09T00:00:00+05:30'); // launch day, 9 January 2027
+export const DAYS = Math.round((LAUNCH - DAY1) / DAY) + 1; // Day 1 … launch day = Day 40; the strip adds one post-launch column
 
-// deck slide 11
+// deck slide 13
 export const audiences = [
   { name: 'The Builders', line: 'Founders, entrepreneurs, small business owners' },
   { name: 'The Achievers', line: 'Athletes, artists, performers, aspiring professionals' },
@@ -13,7 +14,7 @@ export const audiences = [
   { name: 'The Dreamers', line: 'People pursuing an unconventional or deeply personal ambition' },
 ];
 
-// deck slide 13
+// deck slide 15
 export const chapters = [
   ['01 / About you', 'Name • age • city/state • email • photograph • mobile • occupation'],
   ['02 / Your dream', 'What is the one dream you are working towards? Why does it matter? When did it begin?'],
@@ -22,13 +23,14 @@ export const chapters = [
   ['05 / The future', 'What is your next step? Who else could benefit? What does Against All Odds mean to you?'],
 ];
 
-// deck slide 3, in day order. Day numbers count from Day 1 = 8 Dec 2026; launch day = 9 Jan 2027 (Day 33).
+// deck slide 3, in day order (content seeding starts on Day 15, before the 100 stories on Day 17). Day 1 = 1 Dec 2026,
+// launch day = 9 Jan 2027 = Day 40; Oprah's POV sits in the one column after launch.
 export const phases = [
   { name: 'Own the space', days: 'Day 1', from: 1, to: 1, line: 'Secure and block social media handle and page for the campaign' },
-  { name: 'The first stories', days: 'Day 1 – Day 5', from: 1, to: 5, line: 'Five celebrities change their bios to Against All Odds and share personal stories of failure, ending with a hint of an extraordinary success story coming soon' },
-  { name: 'Reveal & contest', days: 'Day 6', from: 6, to: 6, line: 'Open the floor to 100 dreamers to share their aspirations, with select entries receiving an event invite' },
-  { name: 'To Sir, With Love', days: 'Day 7 – Day 16', from: 7, to: 16, line: 'Friends, family and employees share personal notes celebrating the man behind the journey' },
-  { name: 'Content seeding', days: 'Day 15 – Day 30', from: 15, to: 30, line: 'Amplify the narrative through archival clips of the Chairman and the specially created resume video' },
-  { name: 'The 100 stories continue', days: 'Day 17 – till launch day', from: 17, to: 33, line: 'Sustain the stories of failure momentum with 4–5 celebrity collaborations every day' },
-  { name: 'The big reveal', days: 'Launch day', from: 33, to: 33, line: 'An exclusive virtual interaction between Oprah and the Chairman reveals the book launch date and the significance of launching it in Mumbai' },
+  { name: 'Stories of Perseverance', days: 'Day 1 – Day 5', from: 1, to: 5, line: 'The Chairman celebrates 5 inspiring journeys of individuals who dared to dream, faced failure, persevered through setbacks, and ultimately found success, brought to life through a collaboration with the book’s social handle.' },
+  { name: 'The Journey Behind the Dream', days: 'Day 6', from: 6, to: 6, line: 'A personal video where the Chairman reflects on his own journey; the dreams, challenges and moments of perseverance that shaped it. He then introduces the book and invites fellow dreamers to share their own stories of ambition, setbacks and success.' },
+  { name: 'The People Behind the Journey', days: 'Day 7 – Day 16', from: 7, to: 16, line: 'We turn the spotlight to the Chairman’s family, friends and associates. Through personal notes, cherished memories and anecdotes, they share their reflections on the book and reveal how its stories have inspired them personally.' },
+  { name: 'Content seeding', days: 'Day 15 – Day 30', from: 15, to: 30, line: 'Amplify the narrative through archival clips of the Chairman and the specially created resume video simultaneously with 100 stories where they share personal stories of failure, highlighting how the Chairman’s journey resonates with their own struggles and inviting dreamers.' },
+  { name: 'The 100 stories begin', days: 'Day 17 – till launch day', from: 17, to: 40, line: 'Bringing together our CAT-A faces from industry to talk about their story, with a mention of the book. Each video is tied with a common closing line, inviting dreamers to share their stories, starting with SRK.' },
+  { name: "Oprah's POV", days: 'Post launch', from: 41, to: 41, line: 'A post-launch P2C video featuring Oprah sharing her experience of being part of the book launch, her memories of India, and her interaction with Anil Agarwal — bringing a global perspective to the book and its journey.' },
 ];
