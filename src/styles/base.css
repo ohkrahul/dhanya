@@ -337,13 +337,11 @@ main { position: fixed; top: 0; left: 0; right: 0; will-change: transform; }
 .people { display: grid; gap: 1.2vh; }
 .people .photo-row { --row-h: 22vh; --sum: 3.72; --gaps: 3vw; }
 .third-party { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); }
+.pages { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.8vw; align-items: center; }
+.pages .frame { width: 100%; background: #FFFFFF; }
 .facets { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6vh 1.6vw; counter-reset: fc; }
 .facets li { counter-increment: fc; display: flex; gap: 10px; padding: 1vh 0; border-top: 1px solid var(--line); font-size: clamp(14px, 1.05vw, 18px); font-weight: 600; }
 .facets li::before { content: counter(fc); color: var(--accent); font-family: var(--font-display); }
-.pages { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.8vw; align-items: center; } /* 7 pages: 3 a row, the last centred */
-.pages figure { flex: 0 0 calc((100% - 1.6vw) / 3); }
-.is-scroll .pages figure { flex-basis: 100%; }
-.pages .frame { width: 100%; background: #FFFFFF; }
 
 /* ---------- 27 #ThenAndNow ------------------------------------------------------------------------------- */
 .then-now { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr) auto; align-items: center; column-gap: 3vw; }

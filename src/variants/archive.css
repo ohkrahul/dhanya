@@ -34,3 +34,4 @@ html[data-variant='archive'] {
 [data-variant='archive'] .countdown span { background: #FFFFFF; }
 [data-variant='archive'] .open-title { font-style: italic; }
 [data-variant='archive'] .wall span { color: rgba(255, 255, 255, 0.8); }
+[data-variant='archive'] .pf-new { font-size: 0.9em; } /* the wider serif: keeps @againstallodds_thebook on one line in the small phone */
